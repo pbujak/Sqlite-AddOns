@@ -1,9 +1,9 @@
 # AGENTS.md
 
-C++17 SQLite toolkit built with CMake (minimum 3.30). CMake is the supported build.
-The Eclipse CDT `Debug/`/`Release/` makefiles still exist but are legacy and are
-slated for deletion: do not add features, sources, or fixes there. Windows is not
-supported; only CMake stubs exist for it.
+C++17 SQLite toolkit built with CMake (minimum 3.30). CMake is the only build: the
+Eclipse CDT makefiles, per-project `Debug/`/`Release/` trees, `.settings/`,
+`.cproject`, `.project`, and `prebuild.sh` scripts have been removed. Windows is
+not supported; only CMake stubs exist for it.
 
 ## Components
 
@@ -20,10 +20,14 @@ supported; only CMake stubs exist for it.
 ## Build
 
 ```bash
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DCMAKE_BUILD_TYPE=<Debug|Release>
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
+
+Replace `<Debug|Release>` with the desired configuration. `-G` is optional: pass
+`-G <generator>` to select one of the supported generators, otherwise CMake uses
+the platform default.
 
 - The generator is a caller-supplied parameter. Supported: Ninja and Unix
   Makefiles. Do not hard-code a generator or build directory in project files.
@@ -36,7 +40,7 @@ ctest --test-dir build --output-on-failure
   `LD_LIBRARY_PATH` is needed.
 - Source lists are explicit (`CMakeLists.txt`); do not use `file(GLOB ...)`. When
   adding or removing a `.cpp`, update the relevant `CMakeLists.txt` by hand.
-- Release intentionally preserves the legacy semantics: `-O3` without `-DNDEBUG`.
+- Release keeps the previous Eclipse-build semantics: `-O3` without `-DNDEBUG`.
 
 Required tools/packages: CMake 3.30+, a C++17 compiler, `xxd` on Unix, SQLite3,
 libxml2, and Boost development headers (`boost/algorithm/string.hpp`). All are
@@ -108,16 +112,9 @@ static `Bindings::visit(record, visitor)`, and `m_id`. If you change
 `sqlite_stub_maker/resources/code_gen_template.hpp`, keep the wrapper compiling and
 update the checked-in `sqlite_wrapper_tests/src/db_*.hpp` copies by hand.
 
-## Legacy build
+## Migration note
 
-Do not use the Eclipse CDT build. If you must inspect it before it is removed,
-note that the checked-in makefiles contain author-specific paths:
-
-- `sqlite_wrapper/*/src/subdir.mk` and `src/private/subdir.mk` need `-I../src`
-  instead of `/home/supcio/workspace/sqlite_wrapper/src`.
-- `sqlite_wrapper_tests/Debug/makefile` needs `-L../../sqlite_wrapper/Debug`
-  instead of the author's path.
-
-Their `prebuild.sh` scripts write generated headers into `src/gen/`, which the
-CMake build deliberately avoids. Migration status and verification details are in
-`MIGRATION_DETAILS.md`.
+The project previously built with Eclipse CDT-generated makefiles. Those files are
+gone; `MIGRATION_DETAILS.md` records the old layout, the acceptance criteria, and
+the verification of the CMake replacement. Do not reintroduce a `src/gen/`
+directory or committed generated headers.
