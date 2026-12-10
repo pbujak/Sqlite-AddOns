@@ -9,6 +9,7 @@
 #include "db_table_auxiliary.hpp"
 #include "db_record_iterator.hpp"
 #include "i_database.hpp"
+#include <cstdint>
 #include <optional>
 #include <type_traits>
 

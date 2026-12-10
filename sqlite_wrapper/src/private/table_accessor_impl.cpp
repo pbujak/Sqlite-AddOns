@@ -240,7 +240,7 @@ TableAccessorImpl::findBy( std::string const & _columnName, std::type_info const
 }
 
 //---------------------------------------------------------------------------------------------
-sqlite3_stmt * const
+SqliteHandle< sqlite3_stmt >
 TableAccessorImpl::prepare( std::string const & _sql )
 {
 	auto it = m_preparedStmtMap.find( _sql );

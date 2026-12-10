@@ -14,7 +14,7 @@ namespace Resources
 namespace
 {
 
-#include "gen/code_gen_template_i.hpp"
+#include <gen/code_gen_template_i.hpp>
 
 //==================================================
 struct ResourceEntry

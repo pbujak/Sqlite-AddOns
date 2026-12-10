@@ -14,7 +14,7 @@ namespace Resources
 namespace
 {
 
-#include "gen/dbtemplate_db3_i.hpp"
+#include <gen/dbtemplate_db3_i.hpp>
 
 //==================================================
 struct ResourceEntry

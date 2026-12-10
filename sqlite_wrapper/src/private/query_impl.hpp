@@ -9,6 +9,7 @@
 #include "private/sqlite_handle.hpp"
 #include "i_query.hpp"
 #include <sqlite3.h>
+#include <cstdint>
 
 namespace sqlw
 {

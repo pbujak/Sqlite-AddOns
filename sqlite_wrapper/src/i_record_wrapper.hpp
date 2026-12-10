@@ -7,8 +7,9 @@
 
 #pragma once
 #include "visitors.hpp"
-#include <vector>
+#include <cstdint>
 #include <string>
+#include <vector>
 
 namespace sqlw
 {

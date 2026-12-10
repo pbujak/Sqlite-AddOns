@@ -8,9 +8,10 @@
 #pragma once
 #include "private/sqlite_call.hpp"
 #include <sqlite3.h>
-#include <type_traits>
-#include <string>
+#include <cstdint>
 #include <optional>
+#include <string>
+#include <type_traits>
 
 namespace sqlw
 {
