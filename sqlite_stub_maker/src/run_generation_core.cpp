@@ -5,6 +5,7 @@
  *      Author: supcio
  */
 #include <boost/algorithm/string.hpp>
+#include <optional>
 #include "run_generation_core.hpp"
 
 namespace

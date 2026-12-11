@@ -9,6 +9,8 @@
 
 #include "private/sqlite_handle.hpp"
 #include "visitors.hpp"
+#include <cstdint>
+#include <optional>
 
 namespace sqlw
 {

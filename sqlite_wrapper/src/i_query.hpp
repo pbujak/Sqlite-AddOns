@@ -7,8 +7,9 @@
 
 #pragma once
 #include "i_record_iterator.hpp"
-#include <string>
+#include <cstdint>
 #include <memory>
+#include <string>
 
 namespace sqlw
 {

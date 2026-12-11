@@ -7,8 +7,9 @@
 
 #pragma once
 
-#include <string>
+#include <cstdint>
 #include <optional>
+#include <string>
 
 namespace sqlw
 {

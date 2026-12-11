@@ -7,6 +7,8 @@
 
 #pragma once
 #include "code_macro_dictionary.hpp"
+#include <functional>
+#include <string>
 #include <vector>
 
 

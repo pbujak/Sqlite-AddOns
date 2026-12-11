@@ -11,6 +11,7 @@
 #include "i_database.hpp"
 #include "private/sqlite_handle.hpp"
 #include "private/column_data_provider.hpp"
+#include <cstdint>
 
 namespace sqlw
 {
@@ -52,7 +53,7 @@ private:
 
 	void prepareUpdate( IRecordWrapper const & _record );
 
-	sqlite3_stmt * const prepare( std::string const & _sql );
+	SqliteHandle< sqlite3_stmt > prepare( std::string const & _sql );
 
 private:
 	SqliteHandle< sqlite3 > m_db;

@@ -18,11 +18,11 @@ template< typename _SqliteObject >
 void
 deleteSqliteObject( _SqliteObject * _object )
 {
-	if constexpr ( std::is_convertible_v< _SqliteObject, sqlite3 > )
+	if constexpr ( std::is_convertible_v< _SqliteObject *, sqlite3 * > )
 		sqlite3_close( _object );
-	else if constexpr ( std::is_convertible_v< _SqliteObject, sqlite3_stmt > )
+	else if constexpr ( std::is_convertible_v< _SqliteObject *, sqlite3_stmt * > )
 		sqlite3_finalize( _object );
-	else if constexpr ( std::is_convertible_v< _SqliteObject, sqlite3_backup > )
+	else if constexpr ( std::is_convertible_v< _SqliteObject *, sqlite3_backup * > )
 		sqlite3_backup_finish( _object );
 }
 

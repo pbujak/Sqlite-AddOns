@@ -7,6 +7,7 @@
 
 #pragma once
 #include "i_record_wrapper.hpp"
+#include <cstdint>
 #include <string>
 #include <vector>
 

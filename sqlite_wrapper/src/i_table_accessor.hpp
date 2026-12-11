@@ -8,6 +8,7 @@
 #pragma once
 #include "i_record_wrapper.hpp"
 #include "i_record_iterator.hpp"
+#include <cstdint>
 #include <memory>
 
 namespace sqlw
